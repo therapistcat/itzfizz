@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Franklin Gothic Medium", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(76, 201, 240, 0.18), transparent 42%),
+    radial-gradient(circle at 84% 16%, rgba(255, 180, 113, 0.2), transparent 44%),
+    linear-gradient(140deg, #02040b 0%, #090f1f 50%, #070b16 100%);
+  color: #f8fafc;
+}
+
+.metric-card {
+  backdrop-filter: blur(8px);
+}
+
+.hero-noise {
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 82% 72%, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    repeating-linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.02) 0,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+  background-size: 36px 36px, 48px 48px, auto;
+}
+
+.hero-copy,
+.stats-wrap,
+.hero-visual,
+.car-image-wrap,
+.car-image,
+.car-wheel,
+.car-wheel-spin,
+.road-track,
+.orb-left,
+.orb-right,
+.visual-glow {
+  will-change: transform, opacity;
+}
+
+.car-wheel-spin {
+  transform-origin: 50% 50%;
+}
