@@ -1,95 +1,88 @@
 # Scroll-Driven Hero Section Animation
 
-Next.js + Tailwind + GSAP hero animation with scroll-driven motion and static export support.
+Interactive hero section built with `Next.js`, `Tailwind CSS`, and `GSAP`, focused on smooth introductory motion and scroll-linked animation behavior.
 
-## Stack
+## Overview
 
-- Next.js (App Router)
-- React
-- Tailwind CSS
-- GSAP
+This project recreates a premium scroll-reactive hero section with:
+- Animated headline reveal
+- Staggered metric-card intro
+- Scroll-driven car movement
+- Wheel rotation synchronized with motion
+- Optimized transform-based animation for smooth rendering
 
-## Run Locally
+## Tech Stack (What Each Tool Does)
+
+- `Next.js 15`:
+  React framework used for project structure, routing, bundling, and development server.
+- `React 19`:
+  Component model and rendering layer.
+- `Tailwind CSS`:
+  Utility-first styling system used for layout, spacing, typography, and responsive design.
+- `GSAP`:
+  Main animation engine used for timeline intro animation and motion interpolation.
+- `GSAP ScrollTrigger`:
+  Connects animation state to scroll progress.
+- `PostCSS + Autoprefixer`:
+  CSS processing pipeline used by Tailwind for cross-browser compatibility.
+- `rimraf`:
+  Cross-platform utility for cleaning build artifacts.
+
+## Animation Implementation
+
+- Intro animation:
+  A GSAP timeline animates curtain reveal, headline lines, metric cards, visual container, and road lines.
+- Scroll animation:
+  Scroll progress is captured via `ScrollTrigger`, then interpolated in a ticker loop (`current -> target`) for smoother motion.
+- Wheel motion:
+  Wheel rotation is derived from horizontal delta movement of the car and includes subtle vertical bounce for realism.
+- Performance:
+  Motion primarily uses `transform` and `opacity` with `will-change` hints to reduce layout/reflow overhead.
+
+## Project Structure
+
+```text
+app/
+  layout.js          # Root layout and global CSS import
+  page.js            # Page composition
+  globals.css        # Global styles and visual polish
+components/
+  HeroSection.jsx    # Main hero UI + GSAP logic
+assets/
+  ...                # Car and wheel image assets
+```
+
+## Available Scripts
+
+- `npm run dev`:
+  Start local development server.
+- `npm run build`:
+  Build production output.
+- `npm run start`:
+  Start production server (after build).
+- `npm run clean`:
+  Remove generated build/output folders.
+
+## Local Setup
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build Locally
+Open `http://localhost:3000`.
+
+## Build Verification
 
 ```bash
 npm run build
 ```
 
-This generates a static export in `out/`.
-
-## Deploy on GitHub Pages (Recommended)
-
-This project already includes a workflow file at `.github/workflows/deploy.yml`.
-
-### 1. Push project to GitHub
-
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-git push -u origin main
-```
-
-### 2. Enable Pages in GitHub settings
-
-1. Open your repo on GitHub.
-2. Go to `Settings` -> `Pages`.
-3. Under `Build and deployment`, set `Source` to `GitHub Actions`.
-
-### 3. Trigger deployment
-
-- Push to `main`, or run the workflow manually from `Actions`.
-- Workflow will build and publish the `out/` folder automatically.
-
-### 4. Live URL
-
-```text
-https://<your-username>.github.io/<your-repo-name>/
-```
-
-Note: `next.config.mjs` auto-sets `basePath` and `assetPrefix` on GitHub Actions.
-
-## Deploy on Render
-
-Use a **Static Site** service (not a Web Service).
-
-### Render settings
-
-- Build Command: `npm ci && npm run build`
-- Publish Directory: `out`
-- Node Version: `20` (recommended)
-
-### Steps
-
-1. Push your code to GitHub.
-2. In Render dashboard, click `New` -> `Static Site`.
-3. Connect your GitHub repo.
-4. Add the settings above.
-5. Click `Create Static Site`.
-
-Render will auto-deploy on every push to your selected branch.
-
 ## Troubleshooting
 
-- If dev server behaves oddly, stop all running dev terminals and run:
-
+- If local development shows stale/missing asset behavior:
 ```bash
 npm run clean
 npm run dev
 ```
-
-- If GitHub Pages shows old assets, re-run the workflow from `Actions`.
-
-## Submission Links
-
-- Live webpage: `https://<your-username>.github.io/<your-repo-name>/` or your Render URL
-- GitHub repository: `https://github.com/<your-username>/<your-repo-name>`
+- Ensure only one dev server is running at a time on a given port.
